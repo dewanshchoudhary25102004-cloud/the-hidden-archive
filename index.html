@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#03040a">
+  <meta name="description" content="The Hidden Archive — an interactive maze, cipher, and evidence-led mystery archive.">
+  <title>The Hidden Archive</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <button id="sound-toggle" class="utility sound-toggle" type="button" aria-pressed="false" aria-label="Mute sound">
+    <span class="sound-icon" aria-hidden="true">◉</span><span>sound on</span>
+  </button>
+
+  <main id="app" tabindex="-1">
+    <section id="stage-blank" class="stage stage-blank is-active" aria-label="Dark entry screen">
+      <p class="sr-only">The screen appears empty. Explore it.</p>
+      <div class="entry-signal" aria-hidden="true"></div>
+    </section>
+
+    <section id="stage-revealed" class="stage stage-revealed" aria-labelledby="reveal-title">
+      <div class="reveal-lockup">
+        <span class="eyebrow">UNAUTHORIZED SIGNAL DETECTED</span>
+        <h1 id="reveal-title" class="glitch" data-text="YOU WEREN’T SUPPOSED TO FIND THIS.">YOU WEREN’T SUPPOSED TO FIND THIS.</h1>
+        <p>Trace accepted. Opening containment layer <span id="countdown">03</span></p>
+      </div>
+    </section>
+
+    <section id="stage-maze" class="stage stage-maze" aria-labelledby="maze-title">
+      <header class="mission-header">
+        <div><span class="eyebrow">LAYER 01 / THE SIGNAL</span><h2 id="maze-title">Find the breach.</h2></div>
+        <div class="mission-meta"><span>MOVE</span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd><span>or WASD</span></div>
+      </header>
+      <div class="maze-shell">
+        <div id="maze-grid" class="maze-grid" role="application" aria-label="Maze. Use arrow keys or W A S D to move the signal toward the amber exit."></div>
+        <div class="maze-vignette" aria-hidden="true"></div>
+      </div>
+      <p id="maze-status" class="status-line" role="status">SIGNAL STABLE — find the amber breach</p>
+      <div class="mobile-controls" aria-label="Maze controls">
+        <button type="button" data-move="up" aria-label="Move up">↑</button>
+        <button type="button" data-move="left" aria-label="Move left">←</button>
+        <button type="button" data-move="down" aria-label="Move down">↓</button>
+        <button type="button" data-move="right" aria-label="Move right">→</button>
+      </div>
+    </section>
+
+    <section id="stage-puzzle" class="stage stage-puzzle" aria-labelledby="puzzle-title">
+      <div class="vault-frame">
+        <header class="puzzle-header">
+          <span class="eyebrow">LAYER 02 / CIPHER LOCK</span>
+          <h2 id="puzzle-title">Align what watches, remembers, and opens.</h2>
+          <p>Rotate each ring. The archive accepts only one sequence.</p>
+        </header>
+        <div class="cipher-machine" aria-label="Three-symbol cipher">
+          <button class="cipher-ring" type="button" data-ring="0" aria-label="Rotate first symbol"><span>◈</span></button>
+          <button class="cipher-ring" type="button" data-ring="1" aria-label="Rotate second symbol"><span>◉</span></button>
+          <button class="cipher-ring" type="button" data-ring="2" aria-label="Rotate third symbol"><span>△</span></button>
+        </div>
+        <button id="submit-cipher" class="primary-action" type="button">VERIFY SEQUENCE</button>
+        <p id="puzzle-status" class="status-line" role="status">ATTEMPTS REMAINING: 3</p>
+        <p id="puzzle-hint" class="puzzle-hint" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="stage-archive" class="stage stage-archive" aria-labelledby="archive-title">
+      <header class="archive-header">
+        <div class="brand-lockup"><span class="brand-mark" aria-hidden="true">HA</span><div><span class="eyebrow">CLEARANCE ACCEPTED</span><h1 id="archive-title">THE HIDDEN ARCHIVE</h1></div></div>
+        <div class="archive-actions">
+          <button id="focus-globe" class="utility" type="button">CENTER ORBIT</button>
+          <button id="reset-experience" class="utility danger" type="button">RESET TRACE</button>
+        </div>
+      </header>
+
+      <aside class="archive-tools" aria-label="Archive controls">
+        <label class="search-field"><span>SEARCH FILES</span><input id="search" type="search" placeholder="Try “space” or “MKUltra”…" autocomplete="off"></label>
+        <div id="filters" class="filters" aria-label="Filter by category"></div>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+      </aside>
+
+      <div id="archive-space" class="archive-space" aria-label="Interactive theory orbit">
+        <canvas id="globe" aria-hidden="true"></canvas>
+        <div class="globe-core" aria-hidden="true"><span>THE TRUTH</span><small>IS A MOVING TARGET</small></div>
+        <div id="bubble-layer" class="bubble-layer"></div>
+        <p id="empty-state" class="empty-state" hidden>NO FILES MATCH THIS SIGNAL.</p>
+      </div>
+
+      <div class="archive-footer" aria-hidden="true"><span>LAT 37.2350° N</span><span>LIVE ORBIT / <b id="orbit-time">00:00:00</b></span><span>FILES DECLASSIFIED</span></div>
+    </section>
+  </main>
+
+  <div id="password-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="password-title" hidden>
+    <div class="modal-card">
+      <button class="modal-close" type="button" aria-label="Close password window">×</button>
+      <span class="eyebrow">CONTINGENCY ACCESS</span>
+      <h2 id="password-title">The archive offers one final door.</h2>
+      <p>Enter the spoken key to bypass the cipher.</p>
+      <form id="password-form">
+        <label><span>ACCESS PHRASE</span><input id="password-input" type="password" required autocomplete="off" spellcheck="false"></label>
+        <button class="primary-action" type="submit">UNSEAL ARCHIVE</button>
+      </form>
+      <p id="password-status" class="status-line" role="alert"></p>
+    </div>
+  </div>
+
+  <aside id="dossier" class="dossier" aria-labelledby="dossier-title" aria-hidden="true">
+    <button id="close-dossier" class="dossier-close" type="button" aria-label="Close dossier">×</button>
+    <div id="dossier-content"></div>
+  </aside>
+
+  <div id="live-region" class="sr-only" aria-live="assertive"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
